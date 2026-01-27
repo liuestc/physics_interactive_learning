@@ -11,6 +11,8 @@ import NewtonSecondLawLab from "@/components/simulation/NewtonSecondLawLab";
 import NewtonSecondLawRocket from "@/components/simulation/NewtonSecondLawRocket";
 import ProjectileMotionCompare from "@/components/simulation/ProjectileMotionCompare";
 import ProjectileMotionGame from "@/components/simulation/ProjectileMotionGame";
+import CircularMotionSimulation from "@/components/simulation/CircularMotionSimulation";
+import CircularMotionGame from "@/components/simulation/CircularMotionGame";
 
 export default function ConceptDetail() {
   const [match, params] = useRoute("/concept/:id");
@@ -145,6 +147,55 @@ export default function ConceptDetail() {
           name: "方案 B：大炮打靶挑战",
           icon: <Gamepad2 className="w-4 h-4 mr-2" />,
           component: <ProjectileMotionGame />
+        }
+      ]
+    },
+    "circular-motion": {
+      title: "圆周运动",
+      description: "物体在圆周路径上的运动，具有向心加速度和向心力的特点。",
+      content: (
+        <div className="space-y-6 text-muted-foreground">
+          <p>
+            圆周运动是一种常见的曲线运动。物体沿圆周运动时，虽然速度大小可能不变，但速度方向不断改变，因此物体具有向心加速度。
+          </p>
+          <div className="glass p-6 rounded-xl border-l-4 border-primary">
+            <h3 className="text-lg font-bold text-foreground mb-2">基本公式</h3>
+            <div className="space-y-3">
+              <div>
+                <h4 className="font-bold text-sm mb-1">角速度与线速度关系</h4>
+                <p className="font-mono text-sm">v = ωr</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-sm mb-1">向心加速度</h4>
+                <p className="font-mono text-sm">a = v²/r = ω²r</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-sm mb-1">向心力</h4>
+                <p className="font-mono text-sm">F = ma = mv²/r = mω²r</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-sm mb-1">周期与频率</h4>
+                <p className="font-mono text-sm">T = 2π/ω，f = 1/T</p>
+              </div>
+            </div>
+          </div>
+          <p>
+            其中 <span className="font-mono text-foreground">v</span> 是线速度，<span className="font-mono text-foreground">ω</span> 是角速度，<span className="font-mono text-foreground">r</span> 是圆周半径，<span className="font-mono text-foreground">m</span> 是物体质量。
+          </p>
+        </div>
+      ),
+      variants: [
+        {
+          id: "simulation",
+          name: "方案 A：圆周运动模拟",
+          icon: <FlaskConical className="w-4 h-4 mr-2" />,
+          component: <CircularMotionSimulation />
+        },
+        {
+          id: "game",
+          name: "方案 B：向心力挑战",
+          icon: <Gamepad2 className="w-4 h-4 mr-2" />,
+          component: <CircularMotionGame />
         }
       ]
     }

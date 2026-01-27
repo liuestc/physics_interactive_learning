@@ -63,6 +63,14 @@ const curriculumData = {
             { id: "curve-motion", title: "曲线运动", featured: false, multiVariant: false },
             { id: "projectile-motion", title: "平抛运动", featured: true, multiVariant: true }
           ]
+        },
+        {
+          id: "module-6",
+          title: "第二章 圆周运动",
+          concepts: [
+            { id: "circular-motion", title: "圆周运动", featured: true, multiVariant: true },
+            { id: "centripetal-force", title: "向心力", featured: false, multiVariant: false }
+          ]
         }
       ]
     }
